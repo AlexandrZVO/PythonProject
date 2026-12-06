@@ -1,7 +1,9 @@
 class Product:
     """Товар."""
 
-    def __init__(self, name: str, description: str, price: float, quantity: int) -> None:
+    def __init__(
+        self, name: str, description: str, price: float, quantity: int
+    ) -> None:
         """Инициализация товара."""
         self.name = name
         self.description = description
@@ -19,7 +21,9 @@ class Product:
         if new_price <= 0:
             print("Цена не должна быть нулевая или отрицательная")
         elif new_price < self.__price:
-            answer = input("Цена понижается. Подтвердить изменение? (y/n): ").strip().lower()
+            answer = (
+                input("Цена понижается. Подтвердить изменение? (y/n): ").strip().lower()
+            )
             if answer == "y":
                 self.__price = new_price
             else:
