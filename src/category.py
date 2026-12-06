@@ -1,4 +1,6 @@
 from src.product import Product
+
+
 class Category:
     """Категория товаров."""
 
