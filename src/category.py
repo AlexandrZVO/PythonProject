@@ -23,8 +23,37 @@ class Category:
 
     @property
     def products(self) -> str:
-        """Геттер списка продуктов в виде строк."""
-        result = ""
-        for product in self.__products:
-            result += f"{product.name}, {product.price} руб. Остаток: {product.quantity} шт.\n"
-        return result
+        """Геттер списка товаров: использует строковое представление каждого продукта."""
+        return "\n".join(str(product) for product in self.__products)
+
+    def __str__(self) -> str:
+        """Строковое представление категории: название и общее количество товаров."""
+        total_quantity = sum(product.quantity for product in self.__products)
+        return f"{self.name}, количество продуктов: {total_quantity} шт."
+
+    def _get_products(self) -> list["Product"]:
+        """Внутренний метод: возвращает список товаров категории."""
+        return self.__products
+
+    def __iter__(self) -> "CategoryIterator":
+        """Возвращает итератор по товарам категории."""
+        return CategoryIterator(self)
+
+
+class CategoryIterator:
+    """Итератор для перебора товаров категории."""
+
+    def __init__(self, category: "Category") -> None:
+        self._category = category
+        self._index = 0
+
+    def __iter__(self) -> "CategoryIterator":
+        return self
+
+    def __next__(self) -> "Product":
+        products = self._category._get_products()
+        if self._index < len(products):
+            product = products[self._index]
+            self._index += 1
+            return product
+        raise StopIteration
