@@ -104,7 +104,7 @@ def test_add_product():
 def test_products_getter():
     product = Product("Товар", "Описание", 100.0, 5)
     category = Category("Категория", "Описание", [product])
-    assert category.products == "Товар, 100.0 руб. Остаток: 5 шт.\n"
+    assert category.products == "Товар, 100.0 руб. Остаток: 5 шт."
 
 
 def test_products_is_private():
@@ -112,3 +112,45 @@ def test_products_is_private():
     category = Category("Категория", "Описание", [product])
     with pytest.raises(AttributeError):
         category.__products  # noqa: B018
+
+
+def test_product_str():
+    product = Product("Товар", "Описание", 100.0, 5)
+    assert str(product) == "Товар, 100.0 руб. Остаток: 5 шт."
+
+
+def test_category_str():
+    product1 = Product("Товар 1", "Описание", 100.0, 2)
+    product2 = Product("Товар 2", "Описание", 200.0, 3)
+    category = Category("Категория", "Описание", [product1, product2])
+    assert str(category) == "Категория, количество продуктов: 5 шт."
+
+
+def test_product_add():
+    product1 = Product("Товар 1", "Описание", 100.0, 10)  # 1000
+    product2 = Product("Товар 2", "Описание", 200.0, 2)  # 400
+    assert product1 + product2 == 1400.0
+
+
+def test_product_add_wrong_type():
+    product = Product("Товар", "Описание", 100.0, 5)
+    with pytest.raises(TypeError):
+        product + 10
+
+
+def test_category_iterator():
+    product1 = Product("Товар 1", "Описание", 100.0, 2)
+    product2 = Product("Товар 2", "Описание", 200.0, 3)
+    category = Category("Категория", "Описание", [product1, product2])
+    assert [p.name for p in category] == ["Товар 1", "Товар 2"]
+
+
+def test_category_iterator_protocol():
+    """Проверка протокола итератора: __iter__ возвращает сам объект."""
+    product = Product("Товар", "Описание", 100.0, 5)
+    category = Category("Категория", "Описание", [product])
+    iterator = iter(category)
+    assert iter(iterator) is iterator
+    assert next(iterator) is product
+    with pytest.raises(StopIteration):
+        next(iterator)
