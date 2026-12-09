@@ -53,7 +53,49 @@ class Product:
         return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
 
     def __add__(self, other: "Product") -> float:
-        """Складывает товары: возвращает полную стоимость товаров обоих объектов."""
-        if not isinstance(other, Product):
-            raise TypeError("Складывать можно только объекты класса Product")
+        """Складывает товары одного класса: возвращает полную стоимость товаров обоих объектов."""
+        if type(self) is not type(other):
+            raise TypeError("Складывать можно только товары одинаковых классов")
         return self.price * self.quantity + other.price * other.quantity
+
+
+class Smartphone(Product):
+    """Смартфон: товар с техническими характеристиками."""
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        efficiency: float,
+        model: str,
+        memory: int,
+        color: str,
+    ) -> None:
+        """Инициализация смартфона с дополнительными атрибутами."""
+        super().__init__(name, description, price, quantity)
+        self.efficiency = efficiency
+        self.model = model
+        self.memory = memory
+        self.color = color
+
+
+class LawnGrass(Product):
+    """Газонная трава: товар с агротехническими характеристиками."""
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        country: str,
+        germination_period: int,
+        color: str,
+    ) -> None:
+        """Инициализация газонной травы с дополнительными атрибутами."""
+        super().__init__(name, description, price, quantity)
+        self.country = country
+        self.germination_period = germination_period
+        self.color = color

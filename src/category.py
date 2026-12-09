@@ -17,7 +17,15 @@ class Category:
         Category.product_count += len(self.__products)
 
     def add_product(self, product: Product) -> None:
-        """Добавление продукта в категорию."""
+        """Добавление продукта в категорию.
+
+        Разрешены только объекты класса Product и его наследников.
+        """
+        if not isinstance(product, Product):
+            raise TypeError(
+                "В категорию можно добавлять только объекты класса Product "
+                "и его наследников."
+            )
         self.__products.append(product)
         Category.product_count += 1
 
