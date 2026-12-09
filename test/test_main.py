@@ -1,7 +1,7 @@
 import pytest
 
 from src.category import Category
-from src.product import Product
+from src.product import LawnGrass, Product, Smartphone
 
 
 @pytest.fixture(autouse=True)
@@ -154,3 +154,91 @@ def test_category_iterator_protocol():
     assert next(iterator) is product
     with pytest.raises(StopIteration):
         next(iterator)
+
+
+# --- Классы-наследники ---
+def test_smartphone_is_subclass():
+    assert issubclass(Smartphone, Product)
+
+
+def test_lawngrass_is_subclass():
+    assert issubclass(LawnGrass, Product)
+
+
+def test_smartphone_attributes():
+    phone = Smartphone(
+        "iPhone 15", "Флагман", 210000.0, 8, 98.2, "15 Pro Max", 512, "Gray"
+    )
+    assert phone.efficiency == 98.2
+    assert phone.model == "15 Pro Max"
+    assert phone.memory == 512
+    assert phone.color == "Gray"
+    # Атрибуты родителя на месте
+    assert phone.name == "iPhone 15"
+    assert phone.price == 210000.0
+    assert phone.quantity == 8
+
+
+def test_lawngrass_attributes():
+    grass = LawnGrass("Газонная трава", "Элитная", 500.0, 20, "Россия", 7, "Зелёный")
+    assert grass.country == "Россия"
+    assert grass.germination_period == 7
+    assert grass.color == "Зелёный"
+    assert grass.name == "Газонная трава"
+    assert grass.price == 500.0
+
+
+# --- Ограничение сложения (type()) ---
+
+
+def test_add_same_subclass():
+    s1 = Smartphone("A", "d", 100.0, 2, 90.0, "m1", 128, "black")
+    s2 = Smartphone("B", "d", 200.0, 1, 95.0, "m2", 64, "white")
+    assert s1 + s2 == 100.0 * 2 + 200.0 * 1
+
+
+def test_add_grass_same_class():
+    g1 = LawnGrass("A", "d", 50.0, 10, "Россия", 7, "Зелёный")
+    g2 = LawnGrass("B", "d", 30.0, 5, "Германия", 10, "Тёмно-зелёный")
+    assert g1 + g2 == 50.0 * 10 + 30.0 * 5
+
+
+def test_add_smartphone_and_grass_raises():
+    phone = Smartphone("iPhone", "d", 100.0, 1, 90.0, "m", 128, "black")
+    grass = LawnGrass("Газон", "d", 500.0, 2, "Россия", 7, "Зелёный")
+    with pytest.raises(TypeError):
+        phone + grass
+
+
+def test_add_parent_and_child_raises():
+    product = Product("Товар", "Описание", 100.0, 5)
+    phone = Smartphone("iPhone", "d", 100.0, 1, 90.0, "m", 128, "black")
+    with pytest.raises(TypeError):
+        product + phone
+    with pytest.raises(TypeError):
+        phone + product
+
+
+# --- Защита add_product (isinstance) ---
+
+
+def test_add_product_accepts_inheritors():
+    category = Category("Категория", "Описание")
+    phone = Smartphone("iPhone", "d", 100.0, 1, 90.0, "m", 128, "black")
+    grass = LawnGrass("Газон", "d", 500.0, 2, "Россия", 7, "Зелёный")
+    category.add_product(phone)
+    category.add_product(grass)
+    assert Category.product_count == 2
+    assert "iPhone" in category.products
+    assert "Газон" in category.products
+
+
+def test_add_product_rejects_strangers():
+    category = Category("Категория", "Описание")
+    with pytest.raises(TypeError):
+        category.add_product("строка вместо товара")
+    with pytest.raises(TypeError):
+        category.add_product(123)
+    with pytest.raises(TypeError):
+        category.add_product({"name": "Товар"})
+    assert Category.product_count == 0
