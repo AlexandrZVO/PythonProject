@@ -1,7 +1,7 @@
 import pytest
 
 from src.category import Category
-from src.product import Product
+from src.product import LawnGrass, Product, Smartphone
 
 
 @pytest.fixture(autouse=True)
@@ -155,12 +155,8 @@ def test_category_iterator_protocol():
     with pytest.raises(StopIteration):
         next(iterator)
 
-from src.product import LawnGrass, Smartphone
-
 
 # --- Классы-наследники ---
-
-
 def test_smartphone_is_subclass():
     assert issubclass(Smartphone, Product)
 
@@ -170,7 +166,9 @@ def test_lawngrass_is_subclass():
 
 
 def test_smartphone_attributes():
-    phone = Smartphone("iPhone 15", "Флагман", 210000.0, 8, 98.2, "15 Pro Max", 512, "Gray")
+    phone = Smartphone(
+        "iPhone 15", "Флагман", 210000.0, 8, 98.2, "15 Pro Max", 512, "Gray"
+    )
     assert phone.efficiency == 98.2
     assert phone.model == "15 Pro Max"
     assert phone.memory == 512

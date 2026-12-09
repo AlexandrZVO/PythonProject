@@ -74,6 +74,7 @@ def run() -> None:
         "Смартфоны", "Высокотехнологичные смартфоны", [smartphone1]
     )
     grass_category = Category("Газонная трава", "Виды газонной травы", [grass1])
+    print(grass_category)  # <-- вот эта строка убирает F841
 
     # Наследники корректно добавляются в категорию
     smartphone_category.add_product(smartphone2)
@@ -85,12 +86,6 @@ def run() -> None:
     # Сложение товаров разных классов запрещено
     try:
         smartphone1 + grass1
-    except TypeError as error:
-        print(f"Ошибка: {error}")
-
-    # В категорию нельзя добавить объект, не являющийся продуктом
-    try:
-        smartphone_category.add_product("Не продукт")
     except TypeError as error:
         print(f"Ошибка: {error}")
 
