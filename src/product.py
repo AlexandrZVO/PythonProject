@@ -1,59 +1,71 @@
-class Product:
-    """Товар."""
+# src/product.py
+from .base_product import BaseProduct
+from .logging_mixin import LoggingMixin
 
-    def __init__(
-        self, name: str, description: str, price: float, quantity: int
-    ) -> None:
-        """Инициализация товара."""
-        self.name = name
-        self.description = description
+class Product(LoggingMixin, BaseProduct):
+    def __init__(self, name: str, description: str, price: float, quantity: int) -> None:
+        super().__init__(name, description, price, quantity)
+
+        self.__name = name
+        self.__description = description
         self.__price = price
-        self.quantity = quantity
+        self.__quantity = quantity
+
+    @property
+    def name(self) -> str:
+        return self.__name
+
+    @property
+    def description(self) -> str:
+        return self.__description
 
     @property
     def price(self) -> float:
-        """Геттер цены."""
         return self.__price
 
     @price.setter
-    def price(self, new_price: float) -> None:
-        """Сеттер цены с проверкой корректности значения."""
-        if new_price <= 0:
-            print("Цена не должна быть нулевая или отрицательная")
-        elif new_price < self.__price:
-            answer = (
-                input("Цена понижается. Подтвердить изменение? (y/n): ").strip().lower()
-            )
-            if answer == "y":
-                self.__price = new_price
-            else:
-                print("Изменение цены отменено")
-        else:
-            self.__price = new_price
+    def price(self, value: float) -> None:
+        if value <= 0:
+            raise ValueError("Цена не может быть нулевой или отрицательной")
+        self.__price = value
 
-    @classmethod
-    def new_product(cls, data: dict, products: list | None = None) -> "Product":
-        """Создание товара из словаря. При дубликате объединяет количество и берёт максимальную цену."""
-        if products:
-            for product in products:
-                if product.name.lower() == data["name"].lower():
-                    product.quantity += data["quantity"]
-                    if data["price"] > product.price:
-                        product.price = data["price"]
-                    return product
-        return cls(
-            name=data["name"],
-            description=data["description"],
-            price=data["price"],
-            quantity=data["quantity"],
-        )
+    @property
+    def quantity(self) -> int:
+        return self.__quantity
 
-    def __str__(self) -> str:
-        """Строковое представление товара."""
-        return f"{self.name}, {self.price} руб. Остаток: {self.quantity} шт."
+    @quantity.setter
+    def quantity(self, value: int) -> None:
+        if value < 0:
+            raise ValueError("Количество не может быть отрицательным")
+        self.__quantity = value
+
+    def get_total_cost(self) -> float:
+        return self.__price * self.__quantity
 
     def __add__(self, other: "Product") -> float:
-        """Складывает товары: возвращает полную стоимость товаров обоих объектов."""
-        if not isinstance(other, Product):
-            raise TypeError("Складывать можно только объекты класса Product")
-        return self.price * self.quantity + other.price * other.quantity
+        if type(self) is not type(other):
+            raise TypeError("Сложение возможно только между объектами одного класса")
+        return self.get_total_cost() + other.get_total_cost()
+
+    def __str__(self) -> str:
+        return f"{self.__name}, {self.__price} руб. Остаток: {self.__quantity} шт."
+
+    @classmethod
+    def new_product(cls, data: dict, existing_products=None):
+        name = data["name"]
+        description = data.get("description", "")
+        price = data["price"]
+        quantity = data.get("quantity", 1)
+
+        if existing_products:
+            for p in existing_products:
+                # Сравниваем без учёта регистра
+                if p.name.lower() == name.lower():
+                    # Если цена выше — обновляем
+                    if price > p.price:
+                        p.price = price
+                    # Складываем количество
+                    p.quantity += quantity
+                    return p
+
+        return cls(name, description, price, quantity)
