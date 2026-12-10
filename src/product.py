@@ -46,29 +46,49 @@ class Product(LoggingMixin, BaseProduct):
         return self.__price * self.__quantity
 
     def __add__(self, other: "Product") -> float:
+        """Складывает товары одного класса: возвращает полную стоимость товаров обоих объектов."""
         if type(self) is not type(other):
-            raise TypeError("Сложение возможно только между объектами одного класса")
-        return self.get_total_cost() + other.get_total_cost()
+            raise TypeError("Складывать можно только товары одинаковых классов")
+        return self.price * self.quantity + other.price * other.quantity
 
-    def __str__(self) -> str:
-        return f"{self.__name}, {self.__price} руб. Остаток: {self.__quantity} шт."
 
-    @classmethod
-    def new_product(cls, data: dict, existing_products=None):
-        name = data["name"]
-        description = data.get("description", "")
-        price = data["price"]
-        quantity = data.get("quantity", 1)
+class Smartphone(Product):
+    """Смартфон: товар с техническими характеристиками."""
 
-        if existing_products:
-            for p in existing_products:
-                # Сравниваем без учёта регистра
-                if p.name.lower() == name.lower():
-                    # Если цена выше — обновляем
-                    if price > p.price:
-                        p.price = price
-                    # Складываем количество
-                    p.quantity += quantity
-                    return p
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        efficiency: float,
+        model: str,
+        memory: int,
+        color: str,
+    ) -> None:
+        """Инициализация смартфона с дополнительными атрибутами."""
+        super().__init__(name, description, price, quantity)
+        self.efficiency = efficiency
+        self.model = model
+        self.memory = memory
+        self.color = color
 
-        return cls(name, description, price, quantity)
+
+class LawnGrass(Product):
+    """Газонная трава: товар с агротехническими характеристиками."""
+
+    def __init__(
+        self,
+        name: str,
+        description: str,
+        price: float,
+        quantity: int,
+        country: str,
+        germination_period: int,
+        color: str,
+    ) -> None:
+        """Инициализация газонной травы с дополнительными атрибутами."""
+        super().__init__(name, description, price, quantity)
+        self.country = country
+        self.germination_period = germination_period
+        self.color = color
