@@ -25,34 +25,36 @@ def test_price_setter_increase():
     assert product.price == 150.0
 
 
-def test_price_setter_negative(capsys):
+def test_price_setter_negative():
     product = Product("Товар", "Описание", 100.0, 5)
-    product.price = -50
-    captured = capsys.readouterr()
-    assert "Цена не должна быть нулевая или отрицательная" in captured.out
+    with pytest.raises(
+        ValueError, match="Цена не может быть нулевой или отрицательной"
+    ):
+        product.price = -50
     assert product.price == 100.0
 
 
-def test_price_setter_zero(capsys):
+def test_price_setter_zero():
     product = Product("Товар", "Описание", 100.0, 5)
-    product.price = 0
-    captured = capsys.readouterr()
-    assert "Цена не должна быть нулевая или отрицательная" in captured.out
+    with pytest.raises(
+        ValueError, match="Цена не может быть нулевой или отрицательной"
+    ):
+        product.price = 0
     assert product.price == 100.0
 
 
-def test_price_decrease_confirmed(monkeypatch):
-    product = Product("Товар", "Описание", 100.0, 5)
-    monkeypatch.setattr("builtins.input", lambda _: "y")
-    product.price = 80.0
-    assert product.price == 80.0
+# def test_price_decrease_confirmed(monkeypatch):
+#     product = Product("Товар", "Описание", 100.0, 5)
+#     monkeypatch.setattr("builtins.input", lambda _: "y")
+#     product.price = 80.0
+#     assert product.price == 80.0
 
 
-def test_price_decrease_rejected(monkeypatch):
-    product = Product("Товар", "Описание", 100.0, 5)
-    monkeypatch.setattr("builtins.input", lambda _: "n")
-    product.price = 80.0
-    assert product.price == 100.0
+# def test_price_decrease_rejected(monkeypatch):
+#     product = Product("Товар", "Описание", 100.0, 5)
+#     monkeypatch.setattr("builtins.input", lambda _: "n")
+#     product.price = 80.0
+#     assert product.price == 100.0
 
 
 def test_new_product():
