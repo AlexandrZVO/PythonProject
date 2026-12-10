@@ -23,8 +23,8 @@ def run() -> None:
         [product1, product2],
     )
     print("Это тот же самый объект product2?", duplicate is product2)  # Ожидается: True
-    print("Новое количество product2:", product2.quantity)            # Ожидается: 11 (8 + 3)
-    print("Новая цена product2:", product2.price)                      # Ожидается: 215000.0
+    print("Новое количество product2:", product2.quantity)  # Ожидается: 11 (8 + 3)
+    print("Новая цена product2:", product2.price)  # Ожидается: 215000.0
 
     # Пробуем установить отрицательную цену — это вызовет ValueError
     try:
@@ -38,9 +38,7 @@ def run() -> None:
 
     # Создаём категорию и добавляем товары
     category1 = Category(
-        "Смартфоны",
-        "Смартфоны как средство коммуникации",
-        [product1, product2]
+        "Смартфоны", "Смартфоны как средство коммуникации", [product1, product2]
     )
     print("Товары в категории:", category1.products)
 
@@ -50,8 +48,8 @@ def run() -> None:
     print("Товары после добавления:", category1.products)
 
     # Выводим статистику
-    print("Количество категорий:", Category.category_count)   # Ожидается: 1
-    print("Общее количество товаров:", Category.product_count) # Ожидается: 3
+    print("Количество категорий:", Category.category_count)  # Ожидается: 1
+    print("Общее количество товаров:", Category.product_count)  # Ожидается: 3
 
 
 if __name__ == "__main__":

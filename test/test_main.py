@@ -27,14 +27,18 @@ def test_price_setter_increase():
 
 def test_price_setter_negative():
     product = Product("Товар", "Описание", 100.0, 5)
-    with pytest.raises(ValueError, match="Цена не может быть нулевой или отрицательной"):
+    with pytest.raises(
+        ValueError, match="Цена не может быть нулевой или отрицательной"
+    ):
         product.price = -50
     assert product.price == 100.0
 
 
 def test_price_setter_zero():
     product = Product("Товар", "Описание", 100.0, 5)
-    with pytest.raises(ValueError, match="Цена не может быть нулевой или отрицательной"):
+    with pytest.raises(
+        ValueError, match="Цена не может быть нулевой или отрицательной"
+    ):
         product.price = 0
     assert product.price == 100.0
 

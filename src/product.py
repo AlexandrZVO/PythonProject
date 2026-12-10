@@ -2,8 +2,11 @@
 from .base_product import BaseProduct
 from .logging_mixin import LoggingMixin
 
+
 class Product(LoggingMixin, BaseProduct):
-    def __init__(self, name: str, description: str, price: float, quantity: int) -> None:
+    def __init__(
+        self, name: str, description: str, price: float, quantity: int
+    ) -> None:
         super().__init__(name, description, price, quantity)
 
         self.__name = name
