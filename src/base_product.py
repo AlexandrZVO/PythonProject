@@ -1,4 +1,3 @@
-# src/base_product.py
 from abc import ABC, abstractmethod
 
 class BaseProduct(ABC):
