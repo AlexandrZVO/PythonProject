@@ -64,3 +64,14 @@ print(category)        # Электроника, количество проду
 
 for product in category:
     print(product)
+
+## Тестирование
+Name                   Stmts   Miss  Cover   Missing
+----------------------------------------------------
+src\__init__.py            0      0   100%
+src\base_product.py       10      2    80%   15, 20
+src\category.py           36      0   100%
+src\logging_mixin.py       8      0   100%
+src\product.py            53      2    96%   23, 42
+----------------------------------------------------
+TOTAL                    107      4    96%
