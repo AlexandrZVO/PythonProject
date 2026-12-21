@@ -87,14 +87,16 @@ except ValueError as e:
     print(e)  # Товар с нулевым количеством не может быть добавлен
 
 ## Тестирование
-Name                   Stmts   Miss  Cover   Missing
-----------------------------------------------------
-src\__init__.py         0      0   100%
-src\category.py        49      0   100%
-src\exceptions.py       2      0   100%
-src\product.py         37      0   100%
--------------------------------------------------
-TOTAL                  88      0   100%
+Name                   Stmts   Miss  Cover
+------------------------------------------
+src\__init__.py            0      0   100%
+src\base_product.py       10      2    80%
+src\category.py           49      0   100%
+src\exceptions.py          2      2     0%
+src\logging_mixin.py       8      0   100%
+src\product.py            83      7    92%
+------------------------------------------
+TOTAL                    152     11    93%
 ## Качество кода и проверки
 
 - Покрытие тестами: **100%** (`pytest-cov`)

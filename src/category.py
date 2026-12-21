@@ -1,4 +1,3 @@
-from src.exceptions import ZERO_QUANTITY_MESSAGE, ZeroQuantityError
 from src.product import Product
 
 
@@ -20,13 +19,15 @@ class Category:
         Category.product_count += len(self.__products)
 
     def add_product(self, product: Product) -> None:
-        """Добавление продукта в категорию с обработкой нулевого количества."""
+        """Добавление товара в категорию с обработкой нулевого количества."""
         try:
+            if not isinstance(product, Product):
+                raise TypeError("Нельзя добавить объект, не являющийся товаром")
+
             if product.quantity == 0:
-                raise ZeroQuantityError(ZERO_QUANTITY_MESSAGE)
-        except ZeroQuantityError as e:
-            print(e)
-        else:
+                print("Товар с нулевым количеством не может быть добавлен")
+                return
+
             self.__products.append(product)
             Category.product_count += 1
             print("Товар добавлен")
@@ -41,17 +42,6 @@ class Category:
             )
         except ZeroDivisionError:
             return 0.0
-        """Добавление продукта в категорию.
-
-        Разрешены только объекты класса Product и его наследников.
-        """
-        if not isinstance(product, Product):
-            raise TypeError(
-                "В категорию можно добавлять только объекты класса Product "
-                "и его наследников."
-            )
-        self.__products.append(product)
-        Category.product_count += 1
 
     @property
     def products(self) -> str:

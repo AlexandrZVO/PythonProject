@@ -1,0 +1,26 @@
+﻿============================= test session starts =============================
+platform win32 -- Python 3.14.6, pytest-8.4.2, pluggy-1.7.0
+rootdir: C:\Users\└ыхъёрэфЁ\Desktop\╨рсюЄр\ш№Ў\PythonProject
+configfile: pyproject.toml
+testpaths: test
+plugins: platformdirs-4.14.5, cov-7.1.0
+collected 31 items
+
+test\test_main.py ...............................                        [100%]
+
+=============================== tests coverage ================================
+_______________ coverage: platform win32, python 3.14.6-final-0 _______________
+
+Name                   Stmts   Miss  Cover   Missing
+----------------------------------------------------
+src\__init__.py            0      0   100%
+src\base_product.py       10      2    80%   15, 20
+src\category.py           49      0   100%
+src\exceptions.py          2      2     0%   1-5
+src\logging_mixin.py       8      0   100%
+src\product.py            83      7    92%   56, 60, 78-80, 85, 89
+test\__init__.py           0      0   100%
+test\test_main.py        177      0   100%
+----------------------------------------------------
+TOTAL                    329     11    97%
+============================= 31 passed in 0.42s ==============================
