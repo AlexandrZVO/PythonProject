@@ -1,6 +1,5 @@
+from src.exceptions import ZERO_QUANTITY_MESSAGE, ZeroQuantityError
 from src.product import Product
-from src.exceptions import ZeroQuantityError, ZERO_QUANTITY_MESSAGE
-
 
 
 class Category:

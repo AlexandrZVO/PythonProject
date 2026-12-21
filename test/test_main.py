@@ -155,6 +155,7 @@ def test_category_iterator_protocol():
     with pytest.raises(StopIteration):
         next(iterator)
 
+
 def test_average_price():
     p1 = Product("A", "d", 100.0, 1)
     p2 = Product("B", "d", 200.0, 1)
@@ -186,6 +187,7 @@ def test_add_product_zero_quantity(capsys):
     assert "Товар с нулевым количеством не может быть добавлен" in out
     assert "Обработка добавления товара завершена" in out
     assert "Товар добавлен" not in out
+
 
 def test_product_zero_quantity_raises():
     with pytest.raises(

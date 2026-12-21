@@ -2,7 +2,7 @@ class Product:
     """Товар."""
 
     def __init__(
-            self, name: str, description: str, price: float, quantity: int
+        self, name: str, description: str, price: float, quantity: int
     ) -> None:
         """Инициализация товара."""
         if quantity == 0:
