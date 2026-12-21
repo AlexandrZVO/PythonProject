@@ -154,3 +154,35 @@ def test_category_iterator_protocol():
     assert next(iterator) is product
     with pytest.raises(StopIteration):
         next(iterator)
+
+def test_average_price():
+    p1 = Product("A", "d", 100.0, 1)
+    p2 = Product("B", "d", 200.0, 1)
+    cat = Category("Категория", "Описание", [p1, p2])
+    assert cat.average_price() == 150.0
+
+
+def test_average_price_empty():
+    cat = Category("Пустая", "Описание", [])
+    assert cat.average_price() == 0.0
+
+
+def test_add_product_success_messages(capsys):
+    cat = Category("Категория", "Описание", [])
+    product = Product("A", "d", 100.0, 5)
+    cat.add_product(product)
+    out = capsys.readouterr().out
+    assert "Товар добавлен" in out
+    assert "Обработка добавления товара завершена" in out
+
+
+def test_add_product_zero_quantity(capsys):
+    cat = Category("Категория", "Описание", [])
+    fake = Product.__new__(Product)  # создаём объект без вызова __init__
+    fake.name = "Брак"
+    fake.quantity = 0
+    cat.add_product(fake)
+    out = capsys.readouterr().out
+    assert "Товар с нулевым количеством не может быть добавлен" in out
+    assert "Обработка добавления товара завершена" in out
+    assert "Товар добавлен" not in out

@@ -1,4 +1,6 @@
 from src.product import Product
+from src.exceptions import ZeroQuantityError, ZERO_QUANTITY_MESSAGE
+
 
 
 class Category:
@@ -17,9 +19,27 @@ class Category:
         Category.product_count += len(self.__products)
 
     def add_product(self, product: Product) -> None:
-        """Добавление продукта в категорию."""
-        self.__products.append(product)
-        Category.product_count += 1
+        """Добавление продукта в категорию с обработкой нулевого количества."""
+        try:
+            if product.quantity == 0:
+                raise ZeroQuantityError(ZERO_QUANTITY_MESSAGE)
+        except ZeroQuantityError as e:
+            print(e)
+        else:
+            self.__products.append(product)
+            Category.product_count += 1
+            print("Товар добавлен")
+        finally:
+            print("Обработка добавления товара завершена")
+
+    def average_price(self) -> float:
+        """Средний ценник всех товаров категории. Для пустой категории возвращает 0."""
+        try:
+            return sum(product.price for product in self.__products) / len(
+                self.__products
+            )
+        except ZeroDivisionError:
+            return 0.0
 
     @property
     def products(self) -> str:
