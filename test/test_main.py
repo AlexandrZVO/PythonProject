@@ -196,6 +196,8 @@ def test_product_zero_quantity_raises():
         ValueError, match="Товар с нулевым количеством не может быть добавлен"
     ):
         Product("Тест", "Описание", 100.0, 0)
+
+
 # --- Классы-наследники ---
 def test_smartphone_is_subclass():
     assert issubclass(Smartphone, Product)
