@@ -8,7 +8,9 @@ class Category:
     category_count = 0
     product_count = 0
 
-    def __init__(self, name: str, description: str, products: list) -> None:
+    def __init__(
+        self, name: str, description: str, products: list | None = None
+    ) -> None:
         """Инициализация категории и подсчёт объектов."""
         self.name = name
         self.description = description
@@ -39,6 +41,17 @@ class Category:
             )
         except ZeroDivisionError:
             return 0.0
+        """Добавление продукта в категорию.
+
+        Разрешены только объекты класса Product и его наследников.
+        """
+        if not isinstance(product, Product):
+            raise TypeError(
+                "В категорию можно добавлять только объекты класса Product "
+                "и его наследников."
+            )
+        self.__products.append(product)
+        Category.product_count += 1
 
     @property
     def products(self) -> str:
